@@ -18,7 +18,6 @@ for v in ventas:
     print("producto:", v["producto"])
     print("cantidad:", v["cantidad"])
     print("precio:", v["precio"])
-    print("----------------------")
 
 
 ventas_por_producto = {}
@@ -60,7 +59,7 @@ for producto, datos in precios_por_producto.items():
     precio_promedio = datos[0] / datos[1]
     print("producto:", producto)
     print("promedio:", precio_promedio)
-    print("----------------------")
+  
 
 
 ingresos_por_dia = {}
@@ -76,8 +75,7 @@ print("\ningresos por cada dia:")
 for fecha, ingreso in ingresos_por_dia.items():
     print("fecha:", fecha)
     print("ingreso:", ingreso)
-    print("----------------------")
-
+  
 
 resumen_ventas = {}
 for producto in ventas_por_producto.keys():
@@ -97,7 +95,7 @@ for producto, info in resumen_ventas.items():
     print("cantidad total:", info["cantidad_total"])
     print("ingresos totales:", info["ingresos_totales"])
     print("precio promedio:", info["precio_promedio"])
-    print("----------------------")
+
 
 
 archivo = open("resultados_ventas.txt", "w", encoding="utf-8")
@@ -110,7 +108,7 @@ for venta in ventas:
     archivo.write("producto: " + venta["producto"] + "\n")
     archivo.write("cantidad: " + str(venta["cantidad"]) + "\n")
     archivo.write("precio: " + str(venta["precio"]) + "\n")
-    archivo.write("----------------------\n")
+
 
 archivo.write("\n2) Ingresos totales\n")
 archivo.write("$" + str(ingresos_totales) + "\n")
@@ -123,13 +121,12 @@ for producto, datos in precios_por_producto.items():
     promedio = datos[0] / datos[1]
     archivo.write("producto: " + producto + "\n")
     archivo.write("promedio: " + str(promedio) + "\n")
-    archivo.write("----------------------\n")
+
 
 archivo.write("\n5) Ingresos por dia\n")
 for fecha, ingreso in ingresos_por_dia.items():
     archivo.write("fecha: " + fecha + "\n")
     archivo.write("ingreso: " + str(ingreso) + "\n")
-    archivo.write("----------------------\n")
 
 archivo.write("\n6) Resumen por producto\n")
 for producto, info in resumen_ventas.items():
@@ -137,7 +134,6 @@ for producto, info in resumen_ventas.items():
     archivo.write("cantidad total: " + str(info["cantidad_total"]) + "\n")
     archivo.write("ingresos totales: " + str(info["ingresos_totales"]) + "\n")
     archivo.write("precio promedio: " + str(info["precio_promedio"]) + "\n")
-    archivo.write("----------------------\n")
 
 archivo.close()
 
