@@ -1,10 +1,10 @@
 
 ventas = [
-    {"fecha": "2024-01-01", "producto": "Laptop", "cantidad": 2, "precio": 1200.00},
-    {"fecha": "2024-01-01", "producto": "Mouse", "cantidad": 5, "precio": 25.00},
-    {"fecha": "2024-01-02", "producto": "Laptop", "cantidad": 1, "precio": 1200.00},
-    {"fecha": "2024-01-02", "producto": "Teclado", "cantidad": 3, "precio": 45.00},
-    {"fecha": "2024-01-03", "producto": "Mouse", "cantidad": 2, "precio": 25.00}
+    {"fecha": "2024/01/01", "producto": "laptop", "cantidad": 2, "precio": 1200.00},
+    {"fecha": "2024/01/01", "producto": "mouse", "cantidad": 5, "precio": 25.00},
+    {"fecha": "2024/01/02", "producto": "laptop", "cantidad": 1, "precio": 1200.00},
+    {"fecha": "2024/01/02", "producto": "teclado", "cantidad": 3, "precio": 45.00},
+    {"fecha": "2024/01/03", "producto": "mouse", "cantidad": 2, "precio": 25.00}
 ]
 
 ingresos_totales = 0
@@ -99,10 +99,10 @@ for producto, info in resumen_ventas.items():
 
 
 archivo = open("resultados_ventas.txt", "w", encoding="utf-8")
-archivo.write("REPORTE DE VENTAS\n")
+archivo.write("reporte de ventas\n")
 
 
-archivo.write("1) Lista de ventas original\n")
+archivo.write("1) lista de ventas original\n")
 for venta in ventas:
     archivo.write("fecha: " + venta["fecha"] + "\n")
     archivo.write("producto: " + venta["producto"] + "\n")
@@ -110,25 +110,25 @@ for venta in ventas:
     archivo.write("precio: " + str(venta["precio"]) + "\n")
 
 
-archivo.write("\n2) Ingresos totales\n")
+archivo.write("\n2) ingresos totales\n")
 archivo.write("$" + str(ingresos_totales) + "\n")
 
-archivo.write("\n3) Producto mas vendido\n")
+archivo.write("\n3) producto mas vendido\n")
 archivo.write(producto_mas_vendido + " - " + str(max_cantidad) + " unidades\n")
 
-archivo.write("\n4) Precio promedio por producto\n")
+archivo.write("\n4) precio promedio por producto\n")
 for producto, datos in precios_por_producto.items():
     promedio = datos[0] / datos[1]
     archivo.write("producto: " + producto + "\n")
     archivo.write("promedio: " + str(promedio) + "\n")
 
 
-archivo.write("\n5) Ingresos por dia\n")
+archivo.write("\n5) ingresos por dia\n")
 for fecha, ingreso in ingresos_por_dia.items():
     archivo.write("fecha: " + fecha + "\n")
     archivo.write("ingreso: " + str(ingreso) + "\n")
 
-archivo.write("\n6) Resumen por producto\n")
+archivo.write("\n6) resumen por producto\n")
 for producto, info in resumen_ventas.items():
     archivo.write("producto: " + producto + "\n")
     archivo.write("cantidad total: " + str(info["cantidad_total"]) + "\n")
